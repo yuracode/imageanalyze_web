@@ -28,5 +28,6 @@ dist/
 *.log
 
 # Editor settings
-.vscode/
+# .vscode/
 .idea/
+.claude/

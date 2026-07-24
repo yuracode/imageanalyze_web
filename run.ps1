@@ -10,9 +10,25 @@ $workspaceParent = Split-Path -Parent $projectRoot
 $pythonExe = Join-Path $projectRoot "venv\Scripts\python.exe"
 
 if (-not (Test-Path $pythonExe)) {
-	Write-Error "Python が見つかりません: $pythonExe"
-	Write-Error "先に仮想環境を作成してください (例: py -m venv venv)"
-	exit 1
+	Write-Host "仮想環境が見つかりません。作成します: $projectRoot\venv"
+	py -m venv (Join-Path $projectRoot "venv")
+	if ($LASTEXITCODE -ne 0 -or -not (Test-Path $pythonExe)) {
+		Write-Error "仮想環境の作成に失敗しました。手動で作成してください (例: py -m venv venv)"
+		exit 1
+	}
+}
+
+# 依存パッケージ (fastapi 等) が入っているか確認し、無ければインストール
+& $pythonExe -c "import fastapi, uvicorn" 2>$null
+if ($LASTEXITCODE -ne 0) {
+	Write-Host "依存パッケージをインストールしています..."
+	$requirements = Join-Path $projectRoot "requirements-web.txt"
+	& $pythonExe -m pip install --upgrade pip
+	& $pythonExe -m pip install -r $requirements
+	if ($LASTEXITCODE -ne 0) {
+		Write-Error "依存パッケージのインストールに失敗しました。"
+		exit 1
+	}
 }
 
 # package import を成立させるため、親ディレクトリをカレントにして起動
