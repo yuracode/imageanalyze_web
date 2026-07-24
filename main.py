@@ -74,7 +74,7 @@ def defaults():
             "message.txt", "こんにちは。音声合成のデモです。"
         ),
         "bedrock_prompt": _read_text_file(
-            "questions.txt", "冬の北海道の楽しみ方を教えてください。"
+            "questions.txt", "夏の北海道の楽しみ方を教えてください。"
         ),
     }
 

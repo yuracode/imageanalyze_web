@@ -1,5 +1,7 @@
 # Python cache
 __pycache__/
+detectors/__pycache__/
+
 *.py[cod]
 *$py.class
 

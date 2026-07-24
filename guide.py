@@ -11,13 +11,15 @@ use_ssml_breaks=False（平文モード）で呼ぶ（生成文に SSML 記法�
 from . import core, genai, speech
 
 # 実況プロンプト
-NARRATE_PROMPT = (
-    "あなたは元気で親しみやすい実況ガイドです。"
-    "この写真に写っているものを、日本語で明るく楽しく2〜3文で実況してください。"
-    "話し言葉で、専門用語は避けてください。"
-    "人物がいても名前を特定せず、雰囲気や様子を伝えてください。"
-    "実況の言葉だけを出力し、前置きや注釈は書かないでください。"
-)
+NARRATE_PROMPT = "この写真を日本語で実況してください。"
+
+# NARRATE_PROMPT = (
+#     "あなたは元気で親しみやすい実況ガイドです。"
+#     "この写真に写っているものを、日本語で明るく楽しく2〜3文で実況してください。"
+#     "話し言葉で、専門用語は避けてください。"
+#     "人物がいても名前を特定せず、雰囲気や様子を伝えてください。"
+#     "実況の言葉だけを出力し、前置きや注釈は書かないでください。"
+# )
 
 # 写真Q&Aプロンプト（質問は後ろに連結。.format は使わず {} 混入を避ける）
 CHAT_PREFIX = (
@@ -37,6 +39,7 @@ def _prep(image_bytes):
 def narrate(image_bytes, voice_id="Kazuha"):
     """写真を実況 → (実況テキスト, mp3バイト列)。"""
     jpeg = _prep(image_bytes)
+    # Claude(Bedrock) に渡すときは、プロンプトを前置きして質問文を連結する
     text = genai.invoke_bedrock_vision(jpeg, NARRATE_PROMPT)
     mp3 = speech.synthesize_speech(text, voice_id=voice_id, use_ssml_breaks=False)
     return text, mp3
