@@ -17,9 +17,10 @@ _PROMPT = (
 
 def read_japanese_text(image_bytes):
     img = load_image(image_bytes)
-    text = invoke_bedrock_vision(to_rekognition_bytes(img), _PROMPT,
-                                 media_type="image/jpeg")
-
+    text = ""
+    # text = invoke_bedrock_vision(to_rekognition_bytes(img), _PROMPT,
+                                #  media_type="image/jpeg")
+    
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     if lines == ["（テキストなし）"]:
         lines = []

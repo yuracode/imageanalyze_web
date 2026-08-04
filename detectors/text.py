@@ -54,7 +54,7 @@ def translate_text(image_bytes):
     """画像内テキストを検出して日本語訳を重ねて表示。"""
     img = load_image(image_bytes)
     resp = {"TextDetections": []}  # TODO: rekognition().detect_text(Image={"Bytes": to_rekognition_bytes(img)})
-    resp = rekognition().detect_text(Image={"Bytes": to_rekognition_bytes(img)})
+    # resp = rekognition().detect_text(Image={"Bytes": to_rekognition_bytes(img)})
     draw = ImageDraw.Draw(img)
     w, h = img.size
     
